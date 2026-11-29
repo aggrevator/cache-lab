@@ -1,0 +1,15 @@
+name: cachecheck
+on:
+  workflow_dispatch:
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with:
+          path: marker.txt
+          key: poison-v1
+      - run: |
+          echo "hit=${{ steps.c.outputs.cache-hit }}"
+          cat marker.txt 2>/dev/null || echo no-file
